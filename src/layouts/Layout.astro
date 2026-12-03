@@ -1,0 +1,151 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const siteUrl = "https://a-altunbayrak.com.tr/";
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title} | Portfolio</title>
+    <meta
+      name="description"
+      content="Atahan Altunbayrak — Student &amp; Entrepreneur, Software Developer, and Music Producer based in Samsun, Türkiye."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href={`${baseUrl}/favicon.png`} />
+    <link rel="canonical" href={siteUrl} />
+
+    <link
+      rel="preload"
+      href={`${baseUrl}/fonts/montserrat-latin-wght-normal.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta
+      property="og:title"
+      content="Atahan Altunbayrak | Software Developer &amp; Music Producer"
+    />
+    <meta
+      property="og:description"
+      content="Student &amp; Entrepreneur · Software Developer · Music Producer — Samsun, Türkiye."
+    />
+    <meta
+      property="og:image"
+      content={`${siteUrl}portrait.jpg`}
+    />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:site_name"
+      content="Atahan Altunbayrak Portfolio"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Atahan Altunbayrak",
+        "url": "https://a-altunbayrak.com.tr/",
+        "image": "https://a-altunbayrak.com.tr/portrait.jpg",
+        "email": "mailto:atahan@a-altunbayrak.com.tr",
+        "sameAs": [
+          "https://www.linkedin.com/in/altunbayrak"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Samsun",
+          "addressCountry": "TR"
+        },
+        "jobTitle": "Software Developer &amp; Music Producer",
+        "description": "Student &amp; Entrepreneur, Software Developer, and Music Producer based in Samsun, Türkiye."
+      }
+    </script>
+  </head>
+  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-ext-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    --background: #101010;
+    --component-bg: #141414e6;
+    --container: #141414;
+    --line: #2a2a2a;
+    --pink: #a476ff;
+    --sec: #a476ff;
+    --white: #dfdfdf;
+    --white-icon: #f3f3f398;
+    --white-icon-tr: #f3f3f310;
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    width: 15px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--container);
+    border-radius: 30px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--background);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+  }
+
+  /* Scrollbar styles for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--container);
+  }
+</style>
